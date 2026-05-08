@@ -1,0 +1,57 @@
+/* Paleta oficial systemn-bss */
+$color-surface: #131410;
+$color-primary: #b59453;
+$color-surface-container: #1c1c18;
+$color-on-surface: #e6e2d9;
+$color-on-surface-variant: #c9c7b9;
+$color-outline: #49473f;
+$color-error: #ffb4ab;
+
+/* Colores semanticos de interfaz */
+$color-secondary: #c9c7b9;
+$color-success: #8bc48a;
+$color-info: #82b8ff;
+$color-warning: #e0bb75;
+$color-danger: #ffb4ab;
+
+$color-on-primary: #131410;
+$color-on-secondary: #131410;
+$color-on-success: #131410;
+$color-on-info: #131410;
+$color-on-warning: #131410;
+$color-on-danger: #131410;
+
+/* Alias para uso tipo framework */
+$primary: $color-primary;
+$secondary: $color-secondary;
+$success: $color-success;
+$info: $color-info;
+$warning: $color-warning;
+$danger: $color-danger;
+
+:root {
+  --color-surface: #131410;
+  --color-primary: #b59453;
+  --color-surface-container: #1c1c18;
+  --color-on-surface: #e6e2d9;
+  --color-on-surface-variant: #c9c7b9;
+  --color-outline: #49473f;
+  --color-error: #ffb4ab;
+  --color-secondary: #c9c7b9;
+  --color-success: #8bc48a;
+  --color-info: #82b8ff;
+  --color-warning: #e0bb75;
+  --color-danger: #ffb4ab;
+  --color-on-primary: #131410;
+  --color-on-secondary: #131410;
+  --color-on-success: #131410;
+  --color-on-info: #131410;
+  --color-on-warning: #131410;
+  --color-on-danger: #131410;
+  --primary: #b59453;
+  --secondary: #c9c7b9;
+  --success: #8bc48a;
+  --info: #82b8ff;
+  --warning: #e0bb75;
+  --danger: #ffb4ab;
+}

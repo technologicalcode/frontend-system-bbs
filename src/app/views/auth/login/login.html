@@ -1,0 +1,152 @@
+<div class="login-page" aria-label="Inicio de sesión System-BBS">
+  <div class="login-page__texture" aria-hidden="true"></div>
+
+  <header class="login-header">
+    <h1 class="login-header__brand">
+      <span class="material-symbols-outlined login-header__brand-icon" aria-hidden="true"
+        >architecture</span
+      >
+      SYSTEM-BBS
+    </h1>
+    <p class="login-header__tagline">Grooming OS v2.0</p>
+  </header>
+
+  <main class="login-main">
+    <!-- Panel izquierdo: branding (solo desktop) -->
+    <section class="login-hero" aria-label="Identidad de marca">
+      <div class="login-hero__visual">
+        <img
+          class="login-hero__img"
+          src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1600&q=80"
+          alt=""
+          width="1600"
+          height="1067"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="login-hero__vignette" aria-hidden="true"></div>
+      </div>
+      <div class="login-hero__content">
+        <div class="login-hero__emblem-wrap">
+          <div class="login-hero__emblem">
+            <span class="material-symbols-outlined login-hero__emblem-icon" aria-hidden="true"
+              >precision_manufacturing</span
+            >
+          </div>
+        </div>
+        <h2 class="login-hero__title">
+          Precision <br />
+          &amp; Engineering
+        </h2>
+        <p class="login-hero__lead">
+          System-BBS: donde el oficio tradicional se encuentra con la precisión algorítmica.
+          Diseñado para el profesional actual.
+        </p>
+        <ol class="login-hero__steps">
+          <li class="login-hero__step">
+            <span class="login-hero__step-num">01</span>
+            <span class="login-hero__step-label">Diagnosis</span>
+          </li>
+          <li class="login-hero__step">
+            <span class="login-hero__step-num">02</span>
+            <span class="login-hero__step-label">Execution</span>
+          </li>
+          <li class="login-hero__step">
+            <span class="login-hero__step-num">03</span>
+            <span class="login-hero__step-label">Refinement</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Panel derecho: formulario -->
+    <section class="login-panel" aria-label="Formulario de acceso">
+      <div class="login-card">
+        <div class="login-card__accent" aria-hidden="true"></div>
+
+        <div class="login-card__head">
+          <h2 class="login-card__title">System Login</h2>
+          <p class="login-card__subtitle">Access your grooming profile. Authenticating…</p>
+        </div>
+
+        <form class="login-form" (submit)="onSubmit($event)" novalidate>
+          <div class="login-field">
+            <label class="login-field__label" for="login-email">Protocol Identifier</label>
+            <input
+              class="login-field__input"
+              id="login-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="Email address"
+            />
+          </div>
+
+          <div class="login-field">
+            <div class="login-field__row">
+              <label class="login-field__label" for="login-password">Security Code</label>
+              <a class="login-field__link" href="#" (click)="$event.preventDefault()"
+                >Reset Access</a
+              >
+            </div>
+            <input
+              class="login-field__input"
+              id="login-password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="••••••••"
+            />
+          </div>
+
+          <div class="login-form__actions">
+            <button class="login-btn login-btn--primary" type="submit">Initialize Session</button>
+          </div>
+        </form>
+
+        <div class="login-external">
+          <div class="login-external__rule">
+            <span class="login-external__label">External Auth</span>
+          </div>
+          <div class="login-external__buttons">
+            <button type="button" class="login-btn login-btn--outline">
+              <span class="material-symbols-outlined" aria-hidden="true">account_circle</span>
+              Google
+            </button>
+            <button type="button" class="login-btn login-btn--outline">
+              <span class="material-symbols-outlined" aria-hidden="true">phone_iphone</span>
+              Apple
+            </button>
+          </div>
+        </div>
+
+        <p class="login-card__footer-text">
+          First time in the system?
+          <a class="login-card__link" href="#" (click)="$event.preventDefault()">Create Account</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="login-footer">
+    <p class="login-footer__copy">© 2024 SYSTEM-BBS GROOMING TECHNOLOGIES</p>
+    <nav class="login-footer__nav" aria-label="Legal">
+      <a class="login-footer__link" href="#" (click)="$event.preventDefault()">Operating Terms</a>
+      <a class="login-footer__link" href="#" (click)="$event.preventDefault()">Privacy Protocol</a>
+      <a class="login-footer__link" href="#" (click)="$event.preventDefault()">Core Support</a>
+    </nav>
+  </footer>
+
+  <!-- Decoración móvil: imagen sutil al fondo -->
+  <div class="login-page__mobile-bg" aria-hidden="true">
+    <img
+      class="login-page__mobile-bg-img"
+      src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1200&q=60"
+      alt=""
+      width="1200"
+      height="800"
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+</div>

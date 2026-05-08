@@ -1,0 +1,29 @@
+@use "tokens";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  background-color: tokens.$color-surface;
+  color: tokens.$color-on-surface;
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+a {
+  color: tokens.$color-primary;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid tokens.$color-outline;
+}
