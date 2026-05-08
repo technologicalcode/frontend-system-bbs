@@ -1,7 +1,7 @@
 /* Vista login: layout split; tokens en :root (scss/_tokens.scss) */
 app-login {
   display: block;
-  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 $login-break: 1024px;
@@ -11,7 +11,8 @@ $surface-lowest: #0e0e0b;
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
+  min-height: 100dvh;
+  height: 100dvh;
   overflow: hidden;
   background-color: var(--color-surface);
   color: var(--color-on-surface);
@@ -30,67 +31,18 @@ $surface-lowest: #0e0e0b;
   background-size: 4px 4px;
 }
 
-.login-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 50;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 5rem;
-  padding: 0 clamp(1.25rem, 4vw, 2.5rem);
-  border-bottom: 1px solid color-mix(in srgb, var(--color-outline) 15%, transparent);
-  background-color: color-mix(in srgb, var(--color-surface) 40%, transparent);
-  backdrop-filter: blur(12px);
-}
-
-.login-header__brand {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0;
-  font-family: "Noto Serif", Georgia, "Times New Roman", serif;
-  font-size: clamp(1rem, 2vw, 1.25rem);
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--color-primary);
-}
-
-.login-header__brand-icon {
-  font-size: 1.75rem;
-  font-variation-settings: "FILL" 1;
-}
-
-.login-header__tagline {
-  display: none;
-  margin: 0;
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--color-on-surface-variant) 40%, transparent);
-}
-
-@media (min-width: 768px) {
-  .login-header__tagline {
-    display: block;
-  }
-}
-
 .login-main {
   position: relative;
   z-index: 10;
-  flex: 1;
+  flex: 1 1 auto;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  padding-top: 5rem;
+  overflow: auto;
 
   @media (min-width: $login-break) {
     flex-direction: row;
-    min-height: 100vh;
+    overflow: hidden;
   }
 }
 
@@ -217,15 +169,17 @@ $surface-lowest: #0e0e0b;
 
 .login-panel {
   display: flex;
+  flex: 1 1 auto;
   align-items: center;
   justify-content: center;
   width: 100%;
-  padding: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 4vw, 2.5rem) 2.5rem;
+  padding: clamp(1rem, 3vw, 2rem) clamp(1rem, 3vw, 2rem);
 
   @media (min-width: $login-break) {
     width: 50%;
-    min-height: calc(100vh - 5rem);
-    padding: 3.5rem 2.5rem;
+    min-height: 0;
+    overflow: auto;
+    padding: clamp(1rem, 3vh, 2rem) 2rem;
     align-self: stretch;
   }
 }
@@ -233,8 +187,8 @@ $surface-lowest: #0e0e0b;
 .login-card {
   position: relative;
   width: 100%;
-  max-width: 27.5rem;
-  padding: clamp(1.5rem, 4vw, 3.5rem);
+  max-width: 23rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
   border-radius: 0.75rem;
   border: 1px solid color-mix(in srgb, var(--color-outline) 20%, transparent);
   background-color: color-mix(in srgb, var(--color-surface-container) 40%, transparent);
@@ -258,7 +212,7 @@ $surface-lowest: #0e0e0b;
 }
 
 .login-card__head {
-  margin-bottom: 2rem;
+  margin-bottom: 1.25rem;
   text-align: center;
 
   @media (min-width: $login-break) {
@@ -269,7 +223,7 @@ $surface-lowest: #0e0e0b;
 .login-card__title {
   margin: 0 0 0.5rem;
   font-family: "Noto Serif", Georgia, serif;
-  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-size: clamp(1.5rem, 2.5vw, 1.9rem);
   font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--color-on-surface);
@@ -284,7 +238,7 @@ $surface-lowest: #0e0e0b;
 .login-form {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.875rem;
 }
 
 .login-field {
@@ -324,11 +278,12 @@ $surface-lowest: #0e0e0b;
 
 .login-field__input {
   width: 100%;
-  padding: 0.875rem 1rem;
+  padding: 0.55rem 0.75rem;
   border-radius: 0.5rem;
   border: 1px solid color-mix(in srgb, var(--color-outline) 30%, transparent);
   outline: none;
   font: inherit;
+  font-size: 0.875rem;
   color: var(--color-on-surface);
   background-color: color-mix(in srgb, var(--color-surface-container) 20%, transparent);
   transition:
@@ -346,7 +301,7 @@ $surface-lowest: #0e0e0b;
 }
 
 .login-form__actions {
-  padding-top: 0.75rem;
+  padding-top: 0.5rem;
 }
 
 .login-btn {
@@ -356,7 +311,7 @@ $surface-lowest: #0e0e0b;
   gap: 0.5rem;
   width: 100%;
   margin: 0;
-  padding: 0.875rem 1rem;
+  padding: 0.75rem 0.875rem;
   border: none;
   border-radius: 0.5rem;
   font-family: inherit;
@@ -376,8 +331,8 @@ $surface-lowest: #0e0e0b;
 }
 
 .login-btn--primary {
-  padding-top: 1rem;
-  padding-bottom: 1rem;
+  padding-top: 0.875rem;
+  padding-bottom: 0.875rem;
   color: var(--color-on-primary);
   background-color: var(--color-primary);
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.35);
@@ -387,65 +342,8 @@ $surface-lowest: #0e0e0b;
   }
 }
 
-.login-btn--outline {
-  border: 1px solid color-mix(in srgb, var(--color-outline) 20%, transparent);
-  background: transparent;
-  color: var(--color-on-surface-variant);
-  font-weight: 500;
-  letter-spacing: 0.08em;
-
-  .material-symbols-outlined {
-    font-size: 1.25rem;
-  }
-
-  &:hover {
-    background-color: color-mix(in srgb, var(--color-surface-container) 40%, transparent);
-  }
-}
-
-.login-external {
-  margin-top: 2rem;
-}
-
-.login-external__rule {
-  position: relative;
-  margin: 1.5rem 0;
-  text-align: center;
-}
-
-.login-external__rule::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  border-top: 1px solid color-mix(in srgb, var(--color-outline) 10%, transparent);
-}
-
-.login-external__label {
-  position: relative;
-  display: inline-block;
-  padding: 0 1rem;
-  font-size: 0.625rem;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--color-on-surface-variant) 40%, transparent);
-  background-color: color-mix(in srgb, var(--color-surface-container) 70%, var(--color-surface));
-}
-
-.login-external__buttons {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
-
-  @media (min-width: 480px) {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
 .login-card__footer-text {
-  margin: 2.5rem 0 0;
+  margin: 1.5rem 0 0;
   text-align: center;
   font-size: 0.9375rem;
   color: color-mix(in srgb, var(--color-on-surface-variant) 60%, transparent);
@@ -461,59 +359,6 @@ $surface-lowest: #0e0e0b;
 
   &:hover {
     color: color-mix(in srgb, var(--color-primary) 80%, white);
-  }
-}
-
-.login-footer {
-  position: relative;
-  z-index: 20;
-  margin-top: auto;
-  padding: 2rem clamp(1.25rem, 4vw, 2.5rem);
-  border-top: 1px solid color-mix(in srgb, var(--color-outline) 10%, transparent);
-  background-color: color-mix(in srgb, $surface-lowest 50%, transparent);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-
-  @media (min-width: 768px) {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    max-width: 75rem;
-    margin-left: auto;
-    margin-right: auto;
-    width: 100%;
-  }
-}
-
-.login-footer__copy {
-  margin: 0;
-  font-size: 0.625rem;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--color-on-surface-variant) 40%, transparent);
-}
-
-.login-footer__nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1.5rem 2rem;
-}
-
-.login-footer__link {
-  font-size: 0.625rem;
-  font-weight: 500;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: color-mix(in srgb, var(--color-on-surface-variant) 40%, transparent);
-  transition: color 0.2s ease;
-
-  &:hover {
-    color: var(--color-primary);
   }
 }
 

@@ -1,16 +1,6 @@
 <div class="login-page" aria-label="Inicio de sesión System-BBS">
   <div class="login-page__texture" aria-hidden="true"></div>
 
-  <header class="login-header">
-    <h1 class="login-header__brand">
-      <span class="material-symbols-outlined login-header__brand-icon" aria-hidden="true"
-        >architecture</span
-      >
-      SYSTEM-BBS
-    </h1>
-    <p class="login-header__tagline">Grooming OS v2.0</p>
-  </header>
-
   <main class="login-main">
     <!-- Panel izquierdo: branding (solo desktop) -->
     <section class="login-hero" aria-label="Identidad de marca">
@@ -66,7 +56,7 @@
 
         <div class="login-card__head">
           <h2 class="login-card__title">System Login</h2>
-          <p class="login-card__subtitle">Access your grooming profile. Authenticating…</p>
+          <!-- <p class="login-card__subtitle">Access your grooming profile. Authenticating…</p> -->
         </div>
 
         <form class="login-form" (submit)="onSubmit($event)" novalidate>
@@ -104,22 +94,6 @@
           </div>
         </form>
 
-        <div class="login-external">
-          <div class="login-external__rule">
-            <span class="login-external__label">External Auth</span>
-          </div>
-          <div class="login-external__buttons">
-            <button type="button" class="login-btn login-btn--outline">
-              <span class="material-symbols-outlined" aria-hidden="true">account_circle</span>
-              Google
-            </button>
-            <button type="button" class="login-btn login-btn--outline">
-              <span class="material-symbols-outlined" aria-hidden="true">phone_iphone</span>
-              Apple
-            </button>
-          </div>
-        </div>
-
         <p class="login-card__footer-text">
           First time in the system?
           <a class="login-card__link" href="#" (click)="$event.preventDefault()">Create Account</a>
@@ -127,15 +101,6 @@
       </div>
     </section>
   </main>
-
-  <footer class="login-footer">
-    <p class="login-footer__copy">© 2024 SYSTEM-BBS GROOMING TECHNOLOGIES</p>
-    <nav class="login-footer__nav" aria-label="Legal">
-      <a class="login-footer__link" href="#" (click)="$event.preventDefault()">Operating Terms</a>
-      <a class="login-footer__link" href="#" (click)="$event.preventDefault()">Privacy Protocol</a>
-      <a class="login-footer__link" href="#" (click)="$event.preventDefault()">Core Support</a>
-    </nav>
-  </footer>
 
   <!-- Decoración móvil: imagen sutil al fondo -->
   <div class="login-page__mobile-bg" aria-hidden="true">
