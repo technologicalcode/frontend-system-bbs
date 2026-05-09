@@ -55,7 +55,7 @@
         <div class="login-card__accent" aria-hidden="true"></div>
 
         <div class="login-card__head">
-          <h2 class="login-card__title">System Login</h2>
+          <h2 class="login-card__title">System Bbs - login</h2>
           <!-- <p class="login-card__subtitle">Access your grooming profile. Authenticating…</p> -->
         </div>
 
@@ -67,6 +67,8 @@
               id="login-email"
               name="email"
               type="email"
+              [ngModel]="username()"
+              (ngModelChange)="username.set($event)"
               autocomplete="email"
               placeholder="Email address"
             />
@@ -79,14 +81,35 @@
                 >Reset Access</a
               >
             </div>
-            <input
-              class="login-field__input"
-              id="login-password"
-              name="password"
-              type="password"
-              autocomplete="current-password"
-              placeholder="••••••••"
-            />
+            <div class="login-field__control">
+              <input
+                class="login-field__input login-field__input--with-toggle"
+                id="login-password"
+                name="password"
+                [type]="passwordVisible() ? 'text' : 'password'"
+                [ngModel]="password()"
+                (ngModelChange)="password.set($event)"
+                autocomplete="current-password"
+                placeholder="••••••••"
+              />
+              <button
+                type="button"
+                class="login-field__toggle-password"
+                [attr.aria-label]="passwordVisible() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+                [attr.aria-pressed]="passwordVisible()"
+                (click)="passwordVisible.update((v) => !v)"
+              >
+                @if (passwordVisible()) {
+                  <span class="material-symbols-outlined login-field__toggle-icon" aria-hidden="true"
+                    >visibility_off</span
+                  >
+                } @else {
+                  <span class="material-symbols-outlined login-field__toggle-icon" aria-hidden="true"
+                    >visibility</span
+                  >
+                }
+              </button>
+            </div>
           </div>
 
           <div class="login-form__actions">

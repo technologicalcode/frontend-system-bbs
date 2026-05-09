@@ -276,6 +276,10 @@ $surface-lowest: #0e0e0b;
   }
 }
 
+.login-field__control {
+  position: relative;
+}
+
 .login-field__input {
   width: 100%;
   padding: 0.55rem 0.75rem;
@@ -298,6 +302,46 @@ $surface-lowest: #0e0e0b;
     border-color: color-mix(in srgb, var(--color-primary) 50%, transparent);
     background-color: color-mix(in srgb, var(--color-surface-container) 40%, transparent);
   }
+}
+
+.login-field__input--with-toggle {
+  padding-inline-end: 2.85rem;
+}
+
+.login-field__toggle-password {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  margin: auto 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: calc(100% - 6px);
+  margin-inline-end: 3px;
+  border: none;
+  border-radius: 0.35rem;
+  background: transparent;
+  color: color-mix(in srgb, var(--color-on-surface-variant) 70%, transparent);
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+
+  &:hover {
+    color: var(--color-primary);
+    background-color: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--color-primary) 60%, transparent);
+    outline-offset: 1px;
+  }
+}
+
+.login-field__toggle-icon {
+  font-size: 1.25rem;
+  font-variation-settings: "FILL" 0;
 }
 
 .login-form__actions {

@@ -1,6 +1,7 @@
 import { HttpClient } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 import { environment } from "../../../../environments/environments";
+import { LoginInterfaceInter } from "../interface/login.interface";
 
 @Injectable(
  {providedIn: 'root'}
@@ -8,9 +9,7 @@ import { environment } from "../../../../environments/environments";
 export class LoginService {
   private http = inject(HttpClient);
 
-  login(data:{username:string, password:string}){
-   return this.http.post<any>(`${environment.apiUrlAuthVS}login`, {
-   ...data,
-   });
+  login(credentials:LoginInterfaceInter){
+   return this.http.post<any>(`${environment.apiUrlAuth}login`, credentials);
   }
 }

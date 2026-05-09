@@ -1,4 +1,4 @@
-import { TuiRoot } from '@taiga-ui/core';
+import { TuiRoot } from '@taiga-ui/core/components/root';
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
