@@ -1,0 +1,168 @@
+<div
+  class="main-layout"
+  [class.main-layout--mobile-nav-open]="mobileNavOpen()"
+>
+  <div
+    class="main-layout__backdrop"
+    [class.main-layout__backdrop--open]="mobileNavOpen()"
+    (click)="closeMobileNav()"
+    aria-hidden="true"
+  ></div>
+
+  <aside
+    id="main-app-sidebar"
+    class="main-layout__sidebar"
+    [class.main-layout__sidebar--collapsed]="sidebarCollapsed()"
+    aria-label="Menú principal"
+  >
+    <div class="main-sidebar__brand">
+      <span class="main-sidebar__logo" aria-hidden="true">SB</span>
+      <div class="main-sidebar__titles">
+        <span class="main-sidebar__name">System Bbs</span>
+        <span class="main-sidebar__tag">Grooming OS</span>
+      </div>
+      <button
+        type="button"
+        class="main-sidebar__close-mobile"
+        (click)="closeMobileNav()"
+        aria-label="Cerrar menú"
+      >
+        <tui-icon class="main-sidebar__close-mobile-icon" [icon]="'@tui.x'" aria-hidden="true" />
+      </button>
+    </div>
+
+    <nav class="main-sidebar__nav">
+      @if (session.menuItems().length > 0) {
+        @for (item of session.menuItems(); track $index) {
+          @if (item.disabled) {
+            <span class="main-nav__link main-nav__link--muted" [attr.title]="item.label">
+              <tui-icon
+                class="main-nav__tui-icon"
+                [icon]="item.icon || menuTaigaIconDefault"
+                aria-hidden="true"
+              />
+              <span class="main-nav__text">
+                <span class="main-nav__label">{{ item.label }}</span>
+                @if (item.badge) {
+                  <span class="main-nav__soon">{{ item.badge }}</span>
+                }
+              </span>
+            </span>
+          } @else {
+            <a
+              class="main-nav__link"
+              [routerLink]="item.path"
+              routerLinkActive="main-nav__link--active"
+              [routerLinkActiveOptions]="{ exact: item.exact === true }"
+              [title]="item.label"
+            >
+              <tui-icon
+                class="main-nav__tui-icon"
+                [icon]="item.icon || menuTaigaIconDefault"
+                aria-hidden="true"
+              />
+              <span class="main-nav__text">
+                <span class="main-nav__label">{{ item.label }}</span>
+                @if (item.badge) {
+                  <span class="main-nav__soon">{{ item.badge }}</span>
+                }
+              </span>
+            </a>
+          }
+        }
+      } @else if (navFallback.length > 0) {
+        @for (item of navFallback; track $index) {
+          @if (item.placeholder) {
+            <span class="main-nav__link main-nav__link--muted" [attr.title]="item.label">
+              <tui-icon class="main-nav__tui-icon" [icon]="item.icon" aria-hidden="true" />
+              <span class="main-nav__text">
+                <span class="main-nav__label">{{ item.label }}</span>
+                @if (item.badge) {
+                  <span class="main-nav__soon">{{ item.badge }}</span>
+                }
+              </span>
+            </span>
+          } @else if (item.requires && !session.hasPermission(item.requires)) {
+            <span class="main-nav__link main-nav__link--muted" [attr.title]="item.label">
+              <tui-icon class="main-nav__tui-icon" [icon]="item.icon" aria-hidden="true" />
+              <span class="main-nav__text">
+                <span class="main-nav__label">{{ item.label }}</span>
+                <span class="main-nav__soon">sin permiso</span>
+              </span>
+            </span>
+          } @else {
+            <a
+              class="main-nav__link"
+              [routerLink]="item.path"
+              routerLinkActive="main-nav__link--active"
+              [routerLinkActiveOptions]="{ exact: item.exact === true }"
+              [title]="item.label"
+            >
+              <tui-icon class="main-nav__tui-icon" [icon]="item.icon" aria-hidden="true" />
+              <span class="main-nav__text">
+                <span class="main-nav__label">{{ item.label }}</span>
+              </span>
+            </a>
+          }
+        }
+      } @else {
+        <p class="main-sidebar__menu-empty" role="status">
+          No hay menú cargado. Debe llegar en la respuesta de sesión (<code>data.menu</code>).
+        </p>
+      }
+    </nav>
+
+    <div class="main-sidebar__footer">
+      <button
+        type="button"
+        class="main-sidebar__collapse"
+        (click)="toggleSidebar()"
+        [attr.aria-expanded]="!sidebarCollapsed()"
+        [attr.aria-label]="
+          sidebarCollapsed() ? 'Barra lateral: solo iconos. Clic para fijar expandida.' : 'Contraer barra lateral a solo iconos'
+        "
+      >
+        <tui-icon
+          class="main-sidebar__collapse-tui-icon"
+          [icon]="sidebarCollapsed() ? '@tui.chevron-right' : '@tui.chevron-left'"
+          aria-hidden="true"
+        />
+      </button>
+    </div>
+  </aside>
+
+  <div class="main-layout__column">
+    <header class="main-topbar">
+      <div class="main-topbar__lead">
+        <button
+          type="button"
+          class="main-topbar__menu-btn"
+          (click)="toggleMobileNav()"
+          [attr.aria-expanded]="mobileNavOpen()"
+          aria-controls="main-app-sidebar"
+          aria-label="Abrir o cerrar menú de navegación"
+        >
+          <tui-icon class="main-topbar__menu-icon" [icon]="'@tui.menu'" aria-hidden="true" />
+        </button>
+      </div>
+      <div class="main-topbar__actions">
+        <tui-badged-content>
+          <tui-badge-notification size="s" tuiSlot="top">99</tui-badge-notification>
+          <div
+            class="main-topbar__avatar"
+            tuiAvatar="@tui.user"
+            [round]="true"
+            aria-label="Usuario"
+          ></div>
+        </tui-badged-content>
+        <button type="button" class="main-topbar__logout" (click)="logout()" aria-label="Cerrar sesión">
+          <tui-icon class="main-topbar__logout-icon" [icon]="'@tui.log-out'" aria-hidden="true" />
+        </button>
+      </div>
+    </header>
+
+    <main class="main-layout__main">
+      <router-outlet />
+    </main>
+  </div>
+</div>

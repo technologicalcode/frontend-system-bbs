@@ -1,0 +1,160 @@
+<div class="ha">
+  <header class="ha__header">
+    <h1 class="ha__title">Horario de Atención</h1>
+    <p class="ha__subtitle">
+      Configure su disponibilidad semanal para el sistema de reservas automatizado. Los bloques de
+      tiempo definen cuándo los clientes pueden agendar servicios.
+    </p>
+    <button type="button" class="ha__btn ha__btn--primary" (click)="generarHorarios()">
+      <tui-icon class="ha__btn-icon" [icon]="'@tui.wand-sparkles'" aria-hidden="true" />
+      Generar horarios
+    </button>
+  </header>
+
+  <div class="ha__grid">
+    @for (day of days(); track day.key) {
+      <article
+        class="ha-card"
+        [class.ha-card--off]="!day.enabled"
+      >
+        <div class="ha-card__head">
+          <span class="ha-card__day">{{ day.label }}</span>
+          <button
+            type="button"
+            class="ha-switch"
+            [class.ha-switch--on]="day.enabled"
+            [attr.aria-pressed]="day.enabled"
+            [attr.aria-label]="day.enabled ? 'Desactivar ' + day.label : 'Activar ' + day.label"
+            (click)="toggleDay(day.key)"
+          >
+            <span class="ha-switch__thumb"></span>
+          </button>
+        </div>
+
+        <div class="ha-card__body">
+          @if (day.enabled) {
+            <div class="ha-blocks">
+              @for (block of day.blocks; track block.id; let i = $index) {
+                <div class="ha-block">
+                  <div class="ha-block__row">
+                    <span class="ha-block__label">Bloque {{ blockLabel(i) }}</span>
+                    <button
+                      type="button"
+                      class="ha-block__remove"
+                      (click)="removeBlock(day.key, block.id)"
+                    >
+                      Eliminar
+                    </button>
+                  </div>
+                  <div class="ha-time">
+                    <div class="ha-time__group">
+                      <span class="ha-time__cap">Inicio</span>
+                      <div class="ha-time__pair">
+                        <select
+                          class="ha-time__select"
+                          [value]="'' + block.startH"
+                          (change)="setSelect(day.key, block.id, 'startH', $event)"
+                        >
+                          @for (h of hourOptions; track h) {
+                            <option [value]="h">{{ formatNum(h) }}</option>
+                          }
+                        </select>
+                        <select
+                          class="ha-time__select"
+                          [value]="'' + block.startM"
+                          (change)="setSelect(day.key, block.id, 'startM', $event)"
+                        >
+                          @for (m of minuteOptions; track m) {
+                            <option [value]="m">{{ formatNum(m) }}</option>
+                          }
+                        </select>
+                      </div>
+                    </div>
+                    <div class="ha-time__group">
+                      <span class="ha-time__cap">Fin</span>
+                      <div class="ha-time__pair">
+                        <select
+                          class="ha-time__select"
+                          [value]="'' + block.endH"
+                          (change)="setSelect(day.key, block.id, 'endH', $event)"
+                        >
+                          @for (h of hourOptions; track h) {
+                            <option [value]="h">{{ formatNum(h) }}</option>
+                          }
+                        </select>
+                        <select
+                          class="ha-time__select"
+                          [value]="'' + block.endM"
+                          (change)="setSelect(day.key, block.id, 'endM', $event)"
+                        >
+                          @for (m of minuteOptions; track m) {
+                            <option [value]="m">{{ formatNum(m) }}</option>
+                          }
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+            <button type="button" class="ha__btn ha__btn--dashed" (click)="addBlock(day.key)">
+              <tui-icon class="ha__btn-icon" [icon]="'@tui.plus'" aria-hidden="true" />
+              Añadir bloque
+            </button>
+          } @else {
+            <div class="ha-closed">
+              <tui-icon class="ha-closed__icon" [icon]="'@tui.calendar-x'" aria-hidden="true" />
+              <p class="ha-closed__text">Cerrado / sin atención</p>
+              <button type="button" class="ha-closed__enable" (click)="enableDay(day.key)">
+                Habilitar día
+              </button>
+            </div>
+          }
+        </div>
+      </article>
+    }
+
+    <article class="ha-card ha-card--exceptions">
+      <div class="ha-card__head ha-card__head--exceptions">
+        <tui-icon class="ha-card__warn-icon" [icon]="'@tui.alert-triangle'" aria-hidden="true" />
+        <span class="ha-card__day">Excepciones</span>
+      </div>
+      <p class="ha-exceptions__desc">
+        Agregue fechas específicas donde el horario sea distinto o el local esté cerrado (feriados,
+        descansos).
+      </p>
+      <ul class="ha-exceptions__list">
+        @for (ex of exceptions(); track ex.id) {
+          <li class="ha-exceptions__item">
+            <span class="ha-exceptions__line">{{ ex.line }}</span>
+            <span class="ha-exceptions__status">{{ ex.status }}</span>
+          </li>
+        }
+      </ul>
+      <button type="button" class="ha__btn ha__btn--outline" (click)="configurarExcepcion()">
+        Configurar excepción
+      </button>
+    </article>
+  </div>
+
+  <footer class="ha-footer">
+    <div class="ha-footer__cell">
+      <span class="ha-footer__label">Horas semanales totales</span>
+      <strong class="ha-footer__value ha-footer__value--gold">{{ weeklyHoursTotal() }}h</strong>
+      <span class="ha-footer__hint">Distribuidas en {{ openWorkdaysCount() }} días laborales.</span>
+    </div>
+    <div class="ha-footer__cell">
+      <span class="ha-footer__label">Intervalo de turnos</span>
+      <strong class="ha-footer__value">{{ shiftIntervalMin() }} min</strong>
+      <span class="ha-footer__hint">Frecuencia de reserva estándar.</span>
+    </div>
+    <div class="ha-footer__cell">
+      <span class="ha-footer__label">Estado del sistema</span>
+      <strong class="ha-footer__value ha-footer__value--sync">
+        <span class="ha-footer__dot" aria-hidden="true"></span>
+        Sincronizado
+      </strong>
+      <span class="ha-footer__hint">Todas las plataformas actualizadas.</span>
+    </div>
+  </footer>
+</div>

@@ -1,8 +1,10 @@
 import { Routes } from '@angular/router';
 
-import { LoginComponent } from './views/auth/login/login';
+import { loginRoute } from './routes/login.routes';
+import { shellRoute } from './routes/shell.routes';
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: 'login' },
-  { path: 'login', component: LoginComponent },
+  loginRoute,
+  shellRoute,
+  { path: '**', redirectTo: '/dashboard' },
 ];
