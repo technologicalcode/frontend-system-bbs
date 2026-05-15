@@ -2,6 +2,8 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { TuiIcon } from '@taiga-ui/core/components/icon';
 
+import { injectOpenGenerarHorarioDialog } from '../../shared/generar-horario/generar-horario';
+
 export type DayKey = 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun';
 
 export interface TimeBlock {
@@ -50,6 +52,8 @@ const MINUTES = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55];
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HorarioAtencionComponent {
+  private readonly openGenerarHorario = injectOpenGenerarHorarioDialog();
+
   readonly hourOptions = HOURS;
   readonly minuteOptions = MINUTES;
 
@@ -118,7 +122,7 @@ export class HorarioAtencionComponent {
     },
   ]);
 
-  readonly shiftIntervalMin = signal(30);
+  readonly shiftIntervalMin = signal(100);
 
   readonly weeklyHoursTotal = computed(() => {
     let total = 0;
@@ -213,6 +217,13 @@ export class HorarioAtencionComponent {
   }
 
   generarHorarios(): void {
+    this.openGenerarHorario().subscribe((result) => {
+      if (!result?.applied) return;
+      this.applyGeneratedWeekTemplate();
+    });
+  }
+
+  private applyGeneratedWeekTemplate(): void {
     const template: TimeBlock[] = [
       { id: newId(), startH: 9, startM: 0, endH: 13, endM: 0 },
       { id: newId(), startH: 15, startM: 0, endH: 20, endM: 0 },

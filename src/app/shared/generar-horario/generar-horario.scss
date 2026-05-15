@@ -1,0 +1,112 @@
+:host {
+  display: block;
+  width: 100%;
+  text-align: start;
+  color: var(--color-on-surface);
+}
+
+.gh-dialog {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: start;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.gh-dialog__body {
+  width: 100%;
+  max-width: 100%;
+  margin-inline: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1.5rem;
+}
+
+.gh-dialog__section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.gh-dialog__label {
+  display: block;
+  width: 100%;
+  margin: 0 0 0.5rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: start;
+  color: color-mix(in srgb, var(--color-on-surface-variant) 88%, transparent);
+}
+
+.gh-dialog__calendar-slot {
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-outline) 65%, transparent);
+  background-color: color-mix(in srgb, var(--color-surface-container) 55%, transparent);
+  padding: 0.5rem 0.5rem 0.65rem;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  box-sizing: border-box;
+}
+
+.gh-dialog__calendar {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Taiga fija inline-size: 18rem en tui-calendar; lo llevamos al ancho del contenido del diálogo */
+:host ::ng-deep tui-calendar.gh-dialog__calendar {
+  inline-size: 100% !important;
+  width: 100% !important;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+}
+
+:host ::ng-deep tui-calendar.gh-dialog__calendar .t-pagination {
+  inline-size: 100%;
+  max-inline-size: 100%;
+}
+
+:host ::ng-deep tui-calendar.gh-dialog__calendar tui-calendar-sheet {
+  display: block;
+  inline-size: 100%;
+}
+
+.gh-dialog__mode-actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+
+  button {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 100%;
+  }
+}
+
+.gh-dialog__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 100%;
+  align-self: stretch;
+  margin-inline: 0;
+  padding-top: 1rem;
+  border-top: 1px solid color-mix(in srgb, var(--color-outline) 55%, transparent);
+  box-sizing: border-box;
+}

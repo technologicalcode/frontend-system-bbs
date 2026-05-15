@@ -1,0 +1,66 @@
+<div class="hpd" [formGroup]="scheduleForm">
+  <!-- 1. Jornada: hora de inicio y fin -->
+  <section class="hpd__section" aria-labelledby="hpd-work-label" formGroupName="work">
+    <span id="hpd-work-label" class="hpd__label">Hora de inicio y fin</span>
+    <div class="hpd__times" role="group" aria-labelledby="hpd-work-label">
+      <tui-textfield>
+        <label tuiLabel for="hpd-work-start">Inicio</label>
+        <input id="hpd-work-start" formControlName="start" tuiInputTime type="time" />
+      </tui-textfield>
+      <tui-textfield>
+        <label tuiLabel for="hpd-work-end">Fin</label>
+        <input id="hpd-work-end" formControlName="end" tuiInputTime type="time" />
+      </tui-textfield>
+    </div>
+    @if (scheduleForm.controls.work.touched && scheduleForm.controls.work.errors?.['hourRangeOrder']) {
+      <p class="hpd__hint hpd__hint--error">En la jornada, la hora final debe ser posterior a la inicial.</p>
+    }
+  </section>
+
+  <!-- 2. Ausencia -->
+  <section class="hpd__section" aria-labelledby="hpd-absence-label" formGroupName="absence">
+    <span id="hpd-absence-label" class="hpd__label">Ausencia</span>
+    <p class="hpd__lead">Franja en la que no hay atención (debe quedar dentro del horario de inicio y fin).</p>
+    <div class="hpd__times" role="group" aria-labelledby="hpd-absence-label">
+      <tui-textfield>
+        <label tuiLabel for="hpd-absence-start">Inicio</label>
+        <input id="hpd-absence-start" formControlName="start" tuiInputTime type="time" />
+      </tui-textfield>
+      <tui-textfield>
+        <label tuiLabel for="hpd-absence-end">Fin</label>
+        <input id="hpd-absence-end" formControlName="end" tuiInputTime type="time" />
+      </tui-textfield>
+    </div>
+    @if (scheduleForm.controls.absence.touched && scheduleForm.controls.absence.errors?.['hourRangeOrder']) {
+      <p class="hpd__hint hpd__hint--error">En la ausencia, la hora final debe ser posterior a la inicial.</p>
+    }
+    @if (scheduleForm.touched && scheduleForm.errors?.['absenceOutsideWork']) {
+      <p class="hpd__hint hpd__hint--error">
+        El horario de ausencia debe estar completamente dentro del rango de inicio y fin.
+      </p>
+    }
+  </section>
+
+  <!-- 3. Duración por cita -->
+  <section class="hpd__section" aria-labelledby="hpd-interval-label">
+    <span id="hpd-interval-label" class="hpd__label">Tiempo por proceso</span>
+    <div class="hpd__presets" role="group" aria-labelledby="hpd-interval-label">
+      @for (p of presets; track p.min) {
+        <button
+          type="button"
+          size="s"
+          tuiButton
+          [appearance]="intervalMin() === p.min ? 'primary' : 'secondary'"
+          (click)="pick(p.min)"
+        >
+          {{ p.label }}
+        </button>
+      }
+    </div>
+  </section>
+
+  <footer class="hpd__footer">
+    <button type="button" appearance="secondary" size="m" tuiButton (click)="close()">Cerrar</button>
+    <button type="button" appearance="primary" size="m" tuiButton (click)="save()">Guardar</button>
+  </footer>
+</div>

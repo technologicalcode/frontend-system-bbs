@@ -1,0 +1,32 @@
+<div class="gh-dialog">
+  <div class="gh-dialog__body">
+    <section class="gh-dialog__section">
+      <label class="gh-dialog__label" for="gh-cal-slot">Días de atención</label>
+      <div id="gh-cal-slot" class="gh-dialog__calendar-slot" role="region" aria-label="Calendario">
+        <tui-calendar
+          class="gh-dialog__calendar"
+          [(month)]="calendarMonth"
+          [min]="minSelectableDay"
+          [value]="selectedDays()"
+          (valueChange)="onCalendarValueChange($event)"
+          [showAdjacent]="false"
+        />
+      </div>
+    </section>
+
+    <section class="gh-dialog__section">
+      <label class="gh-dialog__label">Horario por días</label>
+      <div class="gh-dialog__mode-actions">
+        <button type="button" appearance="secondary" size="m" tuiButton (click)="openCreacionAutomatica()">
+          Creación automática
+        </button>
+        <button type="button" appearance="primary" size="m" tuiButton>Creación manual</button>
+      </div>
+    </section>
+  </div>
+
+  <footer class="gh-dialog__footer">
+    <button type="button" appearance="secondary" size="m" tuiButton (click)="cancel()">Cancelar</button>
+    <button type="button" appearance="primary" size="m" tuiButton (click)="apply()">Aplicar</button>
+  </footer>
+</div>
