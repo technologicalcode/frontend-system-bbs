@@ -27,7 +27,7 @@ export class SessionService {
   readonly menuItems = computed(() => this.buildMenuItems(this.sessionData()?.menu ?? []));
 
   private sessionUrl(): string {
-    return `${environment.apiUrlAuth.replace(/\/+$/, '')}/session`;
+    return `${environment.apiUrlAuthVS.replace(/\/+$/, '')}/session`;
   }
 
   clearNavigationState(): void {

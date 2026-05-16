@@ -12,7 +12,7 @@ export class LoginService {
 
   login(credentials: LoginInterfaceInter) {
     return this.http.post<LoginApiResponse>(
-      `${environment.apiUrlAuth}login`,
+      `${environment.apiUrlAuthVS}login`,
       credentials,
       { withCredentials: true },
     );
@@ -21,7 +21,7 @@ export class LoginService {
   /** Refresh explícito (mismo contrato que el interceptor; suele no hacer falta llamarlo a mano). */
   refresh() {
     return this.http.post<LoginApiResponse>(
-      `${environment.apiUrlAuth}login/refresh`,
+      `${environment.apiUrlAuthVS}login/refresh`,
       {},
       { withCredentials: true },
     );

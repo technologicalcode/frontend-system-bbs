@@ -7,18 +7,9 @@ import { injectContext } from '@taiga-ui/polymorpheus';
 import { type Observable } from 'rxjs';
 
 import { injectOpenHorarioPorDiaDialog } from '../horario-por-hora/horario-por-dia-dialog';
+import { GenerarHorarioDialogData, GenerarHorarioDialogResult } from './helper/generar-horario.helper';
 
 /** Datos opcionales al abrir el modal (p. ej. `intervalMin` cuando el formulario del diálogo lo use). */
-export interface GenerarHorarioDialogData {
-  readonly intervalMin?: number;
-}
-
-/** Valor que devuelve el modal al cerrar con `completeWith`. */
-export interface GenerarHorarioDialogResult {
-  readonly applied: boolean;
-  /** Días posteriores a hoy elegidos (orden = orden de clics). */
-  readonly selectedDays?: readonly TuiDay[];
-}
 
 const defaultDialogOptions: Partial<TuiDialogOptions<GenerarHorarioDialogData>> = {
   label: 'Generar horarios',
@@ -60,7 +51,7 @@ export function injectOpenGenerarHorarioDialog(
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GenerarHorarioDialog {
-  /** Primer día que se puede elegir (mañana = estrictamente después de hoy). */
+
   readonly minSelectableDay = TuiDay.currentLocal().append({ day: 1 });
 
   readonly calendarMonth = model(TuiMonth.currentLocal());
@@ -100,6 +91,7 @@ export class GenerarHorarioDialog {
 
   openCreacionAutomatica(): void {
     this.openHorarioPorDia().subscribe();
+     
   }
 
   cancel(): void {

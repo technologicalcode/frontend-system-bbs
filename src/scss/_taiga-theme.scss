@@ -1,0 +1,32 @@
+/* Taiga UI: acentos alineados con la paleta BBS (--color-primary / --color-secondary) */
+:root,
+:host,
+[tuiTheme='light'],
+[tuiTheme='dark'] {
+  --tui-background-accent-1: var(--color-primary);
+  --tui-background-accent-1-hover: color-mix(in srgb, var(--color-primary) 90%, white);
+  --tui-background-accent-1-pressed: color-mix(in srgb, var(--color-primary) 82%, black);
+  --tui-text-primary-on-accent-1: var(--color-on-primary);
+
+  --tui-background-neutral-1: color-mix(in srgb, var(--color-secondary) 16%, var(--color-surface-container));
+  --tui-background-neutral-1-hover: color-mix(in srgb, var(--color-secondary) 24%, var(--color-surface-container));
+  --tui-background-neutral-1-pressed: color-mix(in srgb, var(--color-secondary) 32%, var(--color-surface-container));
+  --tui-text-action: var(--color-secondary);
+  --tui-text-action-hover: color-mix(in srgb, var(--color-secondary) 88%, white);
+}
+
+/* Botones secondary en diálogos de horario-atención (borde secundario, fondo sutil) */
+app-generar-horario-dialog,
+app-horario-por-dia-dialog {
+  [tuiAppearance][data-appearance='secondary']:not(:checked) {
+    background: color-mix(in srgb, var(--color-secondary) 10%, transparent);
+    color: var(--color-secondary);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-secondary) 55%, transparent);
+
+    &:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--color-secondary) 18%, transparent);
+      color: color-mix(in srgb, var(--color-secondary) 92%, white);
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-secondary) 75%, transparent);
+    }
+  }
+}
